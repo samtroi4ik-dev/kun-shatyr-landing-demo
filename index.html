@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Күн-шатыр — сколько света даст ваша крыша</title>
+<meta name="description" content="Найдите свой дом на 3D-карте и узнайте честно, окупится ли солнечная крыша и чем заменить угольную печь.">
+<meta name="theme-color" content="#07090D">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090D;--text:#F2EFE8;--text-2:#A9ABB2;--text-3:#6E717A;--line:rgba(230,225,210,.08);--line-2:rgba(230,225,210,.16);--sun:#FFC24A;--sun-2:#FF9A3C;--sky:#7FB2FF;--ok:#9CC9A4;--no:#E9806B;--disp:"Unbounded",sans-serif;--sans:"Golos Text",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);--pad:20px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 22px 0 26px;border-radius:999px;font:500 16px var(--sans);letter-spacing:-.01em;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s,filter .25s;-webkit-tap-highlight-color:transparent}
+.btn::before{content:"";position:absolute;left:6%;right:6%;top:2px;height:46%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,var(--gl,.6)),rgba(255,255,255,0));z-index:-1;pointer-events:none}
+.btn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn .arr{margin-left:8px;transition:transform .3s var(--ease)}.btn:hover .arr{transform:translateX(4px)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px) scale(.98);filter:brightness(.95)}
+.btn-main{color:#0B0C10;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(214,217,223,.82));border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,inset 0 -7px 14px rgba(0,0,0,.10),0 12px 32px rgba(0,0,0,.5),0 0 0 5px rgba(255,255,255,.06);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn-line,.btn-ghost{--gl:.22;color:#fff;background:linear-gradient(180deg,#30333A,#0B0C0F 58%,#000);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 16px rgba(0,0,0,.65),0 12px 32px rgba(0,0,0,.6),0 0 0 5px rgba(255,255,255,.035)}
+.rbtn{width:52px;height:52px;padding:0;gap:0}.rbtn .arr{margin:0}
+.tgl{position:relative;width:66px;height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,#30333A,#0B0C0F);box-shadow:inset 0 2px 6px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.2);cursor:pointer;transition:background .35s}
+.tgl::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#D9DCE2 70%,#B8BCC4);box-shadow:0 3px 8px rgba(0,0,0,.5);transition:transform .35s var(--ease)}
+.tgl[aria-pressed=true]{background:linear-gradient(180deg,#7FB2FF,#3E6FC2)}.tgl[aria-pressed=true]::after{transform:translateX(30px)}
+.tgl-row{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-2);cursor:pointer;user-select:none}
+.bars.winter i:not(.w){opacity:.18}.bars i{transition:height .2s linear,opacity .4s}
+.dock{position:fixed;right:18px;top:50%;z-index:30;display:flex;flex-direction:column;gap:10px;transform:translate(calc((1 - var(--d,0))*90px),-50%);opacity:var(--d,0);transition:opacity .4s,transform .5s var(--ease)}
+.dock .btn{width:48px;height:48px}.dock .btn svg{width:19px;height:19px}
+.dock .btn[data-tip]::after{content:attr(data-tip);position:absolute;right:60px;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:28px;z-index:40;transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:.4s var(--ease);padding:12px 20px;border-radius:999px;font-size:14px;color:#0B0C10;background:linear-gradient(180deg,#fff,#DADDE2);box-shadow:0 12px 30px rgba(0,0,0,.5);display:flex;gap:8px;align-items:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast svg{width:18px;height:18px;fill:none;stroke:#2E8B57;stroke-width:2}
+@media (max-width:700px){.dock{display:none}}
+.kicker{margin:0;font:500 11px/1.4 var(--disp);letter-spacing:.24em;text-transform:uppercase;color:var(--text-3)}
+.cap{margin:0;font-size:clamp(15px,1.5vw,18px);color:var(--text-2);max-width:34ch;text-align:center}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) var(--pad) 16px;background:linear-gradient(var(--bg),transparent)}
+.logo{display:flex;align-items:center;gap:10px;font:600 15px var(--disp);letter-spacing:-.02em}
+.logo svg{width:24px;height:24px}
+.nav .btn{height:42px;padding:0 18px 0 14px;font-size:14px;gap:8px}.nav .btn svg{width:17px;height:17px}
+/* hero */
+.stage{height:340vh;position:relative}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.beam{position:absolute;inset:-10% 0 0;z-index:-2;background:radial-gradient(ellipse 30% 48% at 50% 0%,rgba(255,194,74,.10),transparent 70%),radial-gradient(ellipse 44% 30% at 50% 34%,rgba(255,170,60,.16),transparent 72%),radial-gradient(ellipse 90% 50% at 50% 115%,rgba(60,90,140,.22),transparent 70%)}
+.dust{position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(1px 1px at 20% 30%,rgba(255,230,190,.5),transparent),radial-gradient(1px 1px at 70% 20%,rgba(255,230,190,.35),transparent),radial-gradient(1.5px 1.5px at 40% 60%,rgba(255,230,190,.3),transparent),radial-gradient(1px 1px at 85% 70%,rgba(255,230,190,.4),transparent),radial-gradient(1px 1px at 10% 80%,rgba(255,230,190,.3),transparent);animation:drift 30s linear infinite}
+@keyframes drift{to{transform:translateY(-40px)}}
+.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:calc(80px + env(safe-area-inset-top)) var(--pad) 100px;text-align:center}
+.sun-slot{width:clamp(130px,15vw,190px);aspect-ratio:1;flex:none}
+.sunlayer{position:absolute;inset:0;pointer-events:none;z-index:2}
+.halo{position:absolute;left:0;top:0;border-radius:50%;border:1px dashed rgba(255,194,74,.28);animation:spin 70s linear infinite}
+.corona{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(circle,rgba(255,180,70,.35),rgba(255,150,50,.12) 45%,transparent 70%);animation:breathe 4s ease-in-out infinite}
+.core{position:absolute;left:0;top:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 36% 32%,#FFFCEB 0,#FFE28F 20%,#FFC24A 50%,#FF9F3E 80%,#EE7330 100%);box-shadow:inset 0 0 0 1px rgba(255,236,180,.35),inset -10px -14px 30px rgba(220,90,30,.35),0 0 40px rgba(255,180,70,.55),0 0 120px rgba(255,150,50,.3)}
+.core::after{content:"";position:absolute;inset:-20%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.22) 8%,transparent 22%,transparent 50%,rgba(255,255,255,.12) 60%,transparent 74%);animation:spin 12s linear infinite;mix-blend-mode:soft-light}
+.ray{position:absolute;left:0;top:0;height:4px;border-radius:4px;background:linear-gradient(90deg,rgba(255,154,60,0),#FFB547 22%,#FFF0C8 50%,#FFB547 78%,rgba(255,154,60,0));box-shadow:0 0 14px rgba(255,190,80,.55);will-change:transform,width,opacity}
+.info{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(24px,4vh,40px);padding:calc(150px + env(safe-area-inset-top)) var(--pad) 60px;pointer-events:none}
+.info .kicker{opacity:var(--k,0);transform:translateY(calc((1 - var(--k,0))*12px))}
+.info ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(18px,3.6vh,36px);width:min(820px,100%)}
+.info li{display:flex;gap:18px;align-items:baseline;padding-bottom:12px}
+.info li b{flex:none;font:600 12px var(--disp);letter-spacing:.12em;color:var(--sun);opacity:var(--r,0)}
+.info li span{font:600 clamp(19px,2.5vw,32px)/1.15 var(--disp);letter-spacing:-.03em;clip-path:inset(-10% calc((1 - var(--r,0))*100%) -10% 0);opacity:var(--r,0);filter:blur(calc((1 - var(--r,0))*4px))}
+.info li span em{font-style:normal;color:var(--sun)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{50%{transform:scale(1.08)}}
+.copy{display:flex;flex-direction:column;align-items:center;gap:20px;max-width:1000px;transform:translateY(calc(var(--c,0)*-50px));opacity:calc(1 - var(--c,0)*1.3)}
+.title{margin:0;font:600 clamp(40px,7.6vw,104px)/.98 var(--disp);letter-spacing:-.045em}
+.title .ch{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(6px);animation:chIn .8s var(--ease) forwards}
+@keyframes chIn{to{opacity:1;transform:none;filter:none}}
+.title em{font-style:normal;color:var(--sun)}
+.lead{margin:0;font-size:clamp(16px,1.6vw,19px);color:var(--text-2);max-width:44ch;opacity:0;animation:fadeUp .9s var(--ease) 1s forwards}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin-top:8px;opacity:0;animation:fadeUp .9s var(--ease) 1.2s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cue{opacity:calc(1 - var(--c,0)*2);position:absolute;bottom:20px;left:50%;width:1px;height:40px;background:var(--line-2);overflow:hidden}
+.cue i{position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--sun);animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{to{top:100%}}
+/* manifesto */
+.manifesto{height:240vh;position:relative}
+.sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;padding:0 var(--pad);overflow:hidden}
+.words{margin:0;max-width:22ch;font:600 clamp(26px,4.4vw,62px)/1.14 var(--disp);letter-spacing:-.035em;text-align:center}
+.words .w{color:rgba(242,239,232,.13);transition:color .35s ease}
+.words .w.on{color:var(--text)}.words .w.hot.on{color:var(--sun)}.words .w.cold.on{color:var(--text-3)}
+/* film */
+.film{height:340vh;position:relative}
+.film .sticky{flex-direction:column}
+.frames{position:relative;width:100%;max-width:900px;height:min(72svh,580px)}
+.frame{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:0;transform:scale(.96);filter:blur(8px);transition:opacity .7s var(--ease),transform .9s var(--ease),filter .7s var(--ease);pointer-events:none}
+.frame.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+.roof{width:min(78vw,420px);overflow:visible}
+.roof .outline{fill:none;stroke:var(--text);stroke-width:2;stroke-dasharray:1400;stroke-dashoffset:calc(1400 - var(--r,0)*1400)}
+.roof .pv rect{fill:url(#pvg);stroke:rgba(190,215,255,.75);stroke-width:1.2;opacity:0;transform:translateY(-14px);transform-box:fill-box;transition:opacity .35s,transform .45s var(--ease)}.roof .face{fill:rgba(255,194,74,.05)}.roof .face.s{fill:rgba(255,194,74,calc(var(--r,0)*.12))}.roof .smoke{fill:none;stroke:rgba(200,205,215,.35);stroke-width:3;stroke-linecap:round;opacity:calc(1 - var(--r,0));animation:smoke 3s ease-in-out infinite}@keyframes smoke{50%{transform:translateY(-6px)}}
+.roof .pv rect.in{opacity:1;transform:none}
+.roof .sat{fill:none;stroke:var(--line-2);stroke-dasharray:3 6}
+.big-n{font:600 clamp(72px,16vw,200px)/.9 var(--disp);letter-spacing:-.05em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,var(--text) 40%,rgba(242,239,232,.35));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big-n small{font-size:.22em;letter-spacing:0;-webkit-text-fill-color:var(--text-2)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px;width:min(80vw,420px)}
+.bars i{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(0deg,var(--sun-2),var(--sun) 70%,#FFE7B0);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 2px 0 0 rgba(255,255,255,.15);height:calc(var(--h)*var(--b,0)*1%);transition:height .2s linear}
+.bars i.w{background:linear-gradient(0deg,#4B5A78,var(--sky))}
+.list{list-style:none;margin:0;padding:0;width:min(100%,460px)}
+.list li{display:flex;align-items:center;gap:14px;height:66px;border-bottom:1px solid var(--line);font:500 16px var(--sans);text-align:left}
+.list li span{color:var(--text-3);font-size:14px;margin-left:4px}
+.list em{margin-left:auto;font-style:normal;font-size:13px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.list em i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 20%,transparent)}
+.list .ok{color:var(--ok)}.list .no{color:var(--no)}.list .mid{color:var(--sun)}
+.progress{display:flex;gap:8px;margin-top:32px}.progress i{width:28px;height:2px;border-radius:1px;background:var(--line-2);transition:background .4s}.progress i.on{background:var(--sun)}
+/* count */
+.count{min-height:90svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:96px var(--pad);text-align:center;border-top:1px solid var(--line)}
+.big{margin:0;font:600 clamp(56px,12vw,176px)/.95 var(--disp);letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap;background:linear-gradient(180deg,#FFE7B0,var(--sun) 55%,var(--sun-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:flex;gap:40px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.stats div{text-align:center}.stats b{display:block;font:600 26px var(--disp);letter-spacing:-.03em}.stats span{font-size:13px;color:var(--text-3)}
+/* final */
+.final{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:96px var(--pad) 64px;text-align:center;overflow:hidden;isolation:isolate}
+.final-glow{position:absolute;inset:auto 0 -30% 0;height:90%;z-index:-1;background:radial-gradient(ellipse 50% 50% at 50% 70%,rgba(255,170,60,.24),transparent 70%),radial-gradient(ellipse 80% 60% at 50% 100%,rgba(40,60,100,.6),transparent 70%)}
+.final h2{margin:0;font:600 clamp(36px,6.4vw,88px)/1 var(--disp);letter-spacing:-.04em;max-width:15ch}
+.final .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.foot{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));margin:0;font-size:12px;color:var(--text-3);padding:0 20px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+ .stage,.manifesto,.film{height:auto}.stick{position:relative;height:auto}.hero-copy{position:relative;min-height:100svh}.info{position:relative;padding:40px var(--pad) 120px}.info li b,.info li span,.info .kicker{opacity:1;clip-path:none;filter:none;transform:none}.ray{display:none}
+.sticky{position:static;height:auto;padding:96px var(--pad)}
+ .frames{height:auto;display:grid;gap:96px}.frame{position:static;opacity:1;transform:none;filter:none}
+ .words .w{color:var(--text)}.title .ch,.lead,.cta{animation:none;opacity:1;transform:none;filter:none}.reveal{opacity:1;transform:none}
+ .roof .outline{stroke-dashoffset:0}.roof .pv rect{opacity:1}.bars i{height:calc(var(--h)*1%)}
+}
+@media (max-width:420px){.words{font-size:24px}.stats{gap:24px}}
+</style>
+</head>
+<body id="top">
+<header class="nav">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none" stroke="#FFC24A" stroke-width="2.4"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="6" fill="#FFC24A"/><path d="M20 3v11M20 26v11M3 20h11M26 20h11M8 8l8 8M24 24l8 8M32 8l-8 8M16 24l-8 8"/></svg>Күн-шатыр</a>
+  <a class="btn btn-main" href="https://kun-shatyr.vercel.app/#/cabinet"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>Войти</a>
+</header>
+
+<nav class="dock" id="dock" aria-label="Быстрые действия">
+  <a class="btn btn-line" href="#top" aria-label="Наверх"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg></a>
+  <a class="btn btn-line" href="#how" aria-label="Как это работает"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></svg></a>
+  <a class="btn btn-main" href="https://kun-shatyr.vercel.app/#/map" aria-label="Открыть карту"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4zM9 4v13M15 6.5v13"/></svg></a>
+  <a class="btn btn-line" href="https://kun-shatyr.vercel.app/#/cabinet" aria-label="Войти"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></a>
+</nav>
+<div class="toast" id="toast" role="status"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.7"/></svg><span>Ссылка скопирована</span></div>
+<section class="stage" id="stage">
+ <div class="stick" id="stick">
+  <div class="beam" aria-hidden="true"></div><div class="dust" aria-hidden="true"></div>
+  <div class="hero-copy">
+   <div class="sun-slot" id="slot"></div>
+   <div class="copy">
+    <p class="kicker">Солнце вместо угля · Казахстан</p>
+    <h1 class="title" id="title">Крыша, которая работает на вас</h1>
+    <p class="lead">Найдите свой дом на 3D-карте. За минуту посчитаем, сколько света ловит ваша крыша, сколько это в тенге и окупятся ли панели.</p>
+    <div class="cta"><a class="btn btn-main" href="https://kun-shatyr.vercel.app/#/map"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Найти свой дом<span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn btn-line" href="#how"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></svg>Как это работает</a></div>
+  </div>
+  </div>
+  <div class="info" id="info">
+   <p class="kicker">Четыре шага до честного ответа</p>
+   <ol>
+    <li><b>01</b><span>Находим вашу <em>крышу</em> на спутнике</span></li>
+    <li><b>02</b><span>Считаем <em>солнце</em> за каждый месяц</span></li>
+    <li><b>03</b><span>Берём <em>тариф</em> вашего города</span></li>
+    <li><b>04</b><span>Говорим прямо: <em>окупится</em> или нет</span></li>
+   </ol>
+  </div>
+  <div class="sunlayer" aria-hidden="true"><div class="halo" id="halo"></div><div class="corona" id="corona"></div><div class="core" id="core"></div><div id="rays"></div></div>
+  <div class="cue" aria-hidden="true"><i></i></div>
+ </div>
+</section>
+
+<section class="manifesto" id="how">
+  <div class="sticky"><p class="words" id="words">Зимой частный сектор дышит дымом угля. Панели продают с обещанием быстрой окупаемости, но в декабре крыша ловит в 3,7 раза меньше света. Мы считаем честно: по спутнику, карте и именно вашему дому.</p></div>
+</section>
+
+<section class="film" id="film">
+  <div class="sticky">
+    <div class="frames">
+      <article class="frame" data-f="0">
+        <p class="kicker">01 · Крыша</p>
+        <svg class="roof" id="roof" viewBox="0 0 420 260">
+          <defs><linearGradient id="pvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5D86C9"/><stop offset=".45" stop-color="#1D3866"/><stop offset=".5" stop-color="#2B4C82"/><stop offset="1" stop-color="#11244A"/></linearGradient></defs><rect class="sat" x="10" y="10" width="400" height="240" rx="6"/><path class="face" d="M60 90 L210 40 L210 90 Z"/><path class="face s" d="M210 40 L360 90 L210 90 Z"/><path class="outline" d="M110 74 L110 44 L130 44 L130 67" /><path class="smoke" d="M120 34c-8-6 8-10 0-18"/>
+          <path class="outline" d="M60 210 L60 90 L210 40 L360 90 L360 210 Z M60 90 L360 90 M210 40 L210 90"/>
+          <g class="pv" id="pv"></g>
+        </svg>
+        <p class="cap">Обводим крышу по спутнику. Дым из трубы гаснет, а на южный скат встают 9 панелей по 550 Вт.</p>
+      </article>
+      <article class="frame" data-f="1">
+        <p class="kicker">02 · Солнце</p>
+        <div class="big-n"><span id="kwh">0</span><small> кВт·ч/год</small></div>
+        <div class="bars" id="bars"></div>
+        <label class="tgl-row"><button class="tgl" id="winter" aria-pressed="false" aria-label="Показать только зиму"></button>Показать только зиму</label>
+        <p class="cap">Выработка по месяцам из базы PVGIS. Зиму мы не прячем, нажмите и посмотрите.</p>
+      </article>
+      <article class="frame" data-f="2">
+        <p class="kicker">03 · Честно</p>
+        <ul class="list">
+          <li>Панели на крыше<span>4,95 кВт</span><em class="ok"><i></i>окупятся за 9,4 года</em></li>
+          <li>Ветряк во дворе<span>ERA5</span><em class="no"><i></i>не окупится</em></li>
+          <li>Угольная печь<span>за год</span><em class="mid"><i></i>≈59 мешков заменит крыша</em></li>
+        </ul>
+        <p class="cap">Если что-то не окупится, вы узнаете это до покупки, а не после.</p>
+      </article>
+    </div>
+    <div class="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="count">
+  <p class="kicker reveal">Только 4 массива частного сектора Астаны</p>
+  <p class="big reveal"><span id="gwh">0</span> ГВт·ч</p>
+  <p class="cap reveal">солнечной энергии в год лежит на крышах, которые сейчас топят углём</p>
+  <div class="stats reveal"><div><b>2 458</b><span>домов</span></div><div><b>34,1 МВт</b><span>на крышах</span></div><div><b>35 643 т</b><span>CO₂ меньше в год</span></div></div>
+</section>
+
+<section class="final">
+  <div class="final-glow" aria-hidden="true"></div>
+  <p class="kicker reveal">Бесплатно · без регистрации · за минуту</p>
+  <h2 class="reveal">Хотите увидеть свою крышу в цифрах?</h2>
+  <div class="row reveal"><a class="btn btn-main" href="https://kun-shatyr.vercel.app/#/map">Я хочу<span class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn btn-line" href="https://kun-shatyr.vercel.app/#/cabinet"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>Войти</a><button class="btn btn-line rbtn" id="save" aria-label="Скопировать ссылку"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg></button></div>
+  <p class="foot">Күн-шатыр · команда 67hack · Órleu Hack 2026 · данные PVGIS, Microsoft, OpenStreetMap, ERA5, тарифы РЭК 2026</p>
+</section>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// title chars
+const t=$('#title');if(!reduce){let i=0;t.innerHTML=t.textContent.split(' ').map(w=>'<span style="display:inline-block;white-space:nowrap">'+[...w].map(c=>`<span class="ch" style="animation-delay:${(i++)*28}ms">${c}</span>`).join('')+'</span>').join(' ')}
+// words
+const W=$('#words'),hot=/спутнику|карте|честно|вашему|дому/,cold=/дымом|угля|3,7|меньше/;
+W.innerHTML=W.textContent.split(' ').map(w=>`<span class="w${hot.test(w)?' hot':cold.test(w)?' cold':''}">${w}</span>`).join(' ');
+const ws=$$('#words .w');
+// roof panels (3x3 on south slope)
+const pv=$('#pv');for(let r=0;r<3;r++)for(let c=0;c<3;c++){const x=document.createElementNS('http://www.w3.org/2000/svg','rect');x.setAttribute('x',225+c*42);x.setAttribute('y',112+r*30);x.setAttribute('width',36);x.setAttribute('height',24);x.setAttribute('rx',2);pv.appendChild(x)}
+const pvs=[...pv.children];
+// bars (illustrative shape, Dec ≈3.7x below May)
+const shape=[30,45,72,90,100,97,99,92,72,48,30,27],B=$('#bars');
+shape.forEach((h,i)=>{const e=document.createElement('i');e.style.setProperty('--h',h);if(i<2||i>9)e.className='w';B.appendChild(e)});
+const fmt=(v,d=0)=>v.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const frames=$$('.frame'),dots=$$('.progress i');
+function prog(el){const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))}
+function tick(){
+  if(reduce)return;
+  const mp=prog($('.manifesto'));const n=Math.round(clamp(mp*1.15)*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n));
+  const fp=prog($('#film')),k=Math.min(2,Math.floor(fp*3)),local=clamp(fp*3-k);
+  frames.forEach((f,i)=>f.classList.toggle('on',i===k));dots.forEach((d,i)=>d.classList.toggle('on',i<=k));
+  if(k===0){$('#roof').style.setProperty('--r',clamp(local*1.6));pvs.forEach((p,i)=>p.classList.toggle('in',local>.55+i*.04))}
+  if(k>=1){const b=k>1?1:clamp(local*1.4);$('#kwh').textContent=fmt(Math.round(6426*b));B.style.setProperty('--b',b);[...B.children].forEach(e=>e.style.setProperty('--b',b))}
+}
+addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',tick);tick();
+if(reduce){$('#kwh').textContent='6 426';$('#gwh').textContent='44,3'}
+// reveal + count
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});$$('.reveal').forEach(e=>io.observe(e));
+let counted=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!counted&&!reduce){counted=true;const t0=performance.now();(function s(n){const q=clamp((n-t0)/1800),v=44.3*(1-Math.pow(1-q,3));$('#gwh').textContent=fmt(v,1);if(q<1)requestAnimationFrame(s)})(t0)}},{threshold:.5}).observe($('.big'));
+
+// sun stage: rays detach and fall into the info lines
+const stick=$('#stick'),slot=$('#slot'),core=$('#core'),halo=$('#halo'),corona=$('#corona'),RW=$('#rays'),lis=$$('#info li'),kick=$('#info .kicker'),copyEl=$('.copy');
+const N=12,R=[...Array(N)].map(()=>{const d=document.createElement('i');d.className='ray';RW.appendChild(d);return d});
+const lerp=(a,b,t)=>a+(b-a)*t,eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eo=t=>1-Math.pow(1-t,3);
+let G=null;
+function measure(){const o=stick.getBoundingClientRect(),rel=r=>({l:r.left-o.left,r:r.right-o.left,t:r.top-o.top,b:r.bottom-o.top});
+ const sr=rel(slot.getBoundingClientRect());const sp=lis.map(li=>rel(li.querySelector('span').getBoundingClientRect()));
+ G={cx:(sr.l+sr.r)/2,cy:(sr.t+sr.b)/2,Rc:(sr.r-sr.l)/2/1.9,W:o.width,ky:rel(kick.getBoundingClientRect()).t,lines:sp.map(r=>({l:r.l,r:r.r,y:r.b+10}))}}
+function stage(now){
+ if(!G)measure();
+ const r=$('#stage').getBoundingClientRect();if(r.bottom<-50)return;
+ const P=reduce?0:clamp(-r.top/(r.height-innerHeight));
+ const c=clamp(P/.12);stick.style.setProperty('--c',c);copyEl.style.pointerEvents=c>.5?'none':'';
+ kick.parentElement.style.setProperty('--k',reduce?1:clamp((P-.2)/.08));
+ const m=eio(clamp(P/.2)),sT=.6,spin=reduce?0:now*.00009;
+ const tx=G.W/2,ty=G.ky-G.Rc*sT-40;
+ const sx=lerp(G.cx,tx,m),sy=lerp(G.cy,ty,m);
+ let gone=0;const T=[];
+ for(let i=0;i<N;i++){const j=i%4,s=Math.floor(i/4),k=j*3+s;const t=reduce?0:eio(clamp((P-.2-k*.022)/.2));T.push(t);gone+=t}
+ gone/=N;
+ const sc=lerp(1,sT,m)*(1-.3*gone),rc=G.Rc*sc;
+ const place=(e,rr)=>{e.style.left=sx-rr+'px';e.style.top=sy-rr+'px';e.style.width=e.style.height=rr*2+'px'};
+ place(core,rc);place(corona,rc*2.6);place(halo,rc*2.15);halo.style.opacity=1-gone;
+ const rv=[0,1,2,3].map(j=>reduce?1:clamp((P-(.2+(j*3+2)*.022+.2))/.06));
+ lis.forEach((li,j)=>li.style.setProperty('--r',rv[j]));
+ R.forEach((e,i)=>{const j=i%4,s=Math.floor(i/4),t=T[i],L=G.lines[j];
+  const a=i/N*Math.PI*2-Math.PI/2+spin,len=G.Rc*sc*(i%2?.42:.7),rb=rc*1.28+len/2;
+  const x0=sx+Math.cos(a)*rb,y0=sy+Math.sin(a)*rb,r0=a*180/Math.PI;
+  const sw=(L.r-L.l)/3,x1=L.l+sw*(s+.5),y1=L.y,r1=Math.round(r0/180)*180+(i%2?180:-180);
+  const cx=x0+Math.cos(a)*G.Rc*1.6,cy=y0+Math.sin(a)*G.Rc*1.6-G.Rc*.6;
+  const x=(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1,y=(1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y1;
+  const w=lerp(len,sw*1.12,eo(t)),h=lerp(4,2.5,rv[j]);
+  e.style.width=w+'px';e.style.height=h+'px';e.style.opacity=1-.5*rv[j];
+  e.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) rotate(${lerp(r0,r1,t)}deg)`});
+}
+(function loop(n){stage(n||0);if(!reduce)requestAnimationFrame(loop)})();
+addEventListener('resize',()=>{G=null});document.fonts&&document.fonts.ready.then(()=>{G=null});
+
+// buttons
+$('#winter').addEventListener('click',e=>{e.preventDefault();const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);B.classList.toggle('winter',on)});
+function toast(t){const el=$('#toast');el.querySelector('span').textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
+$('#save').addEventListener('click',async()=>{const u=location.href.split('#')[0];try{if(navigator.share){await navigator.share({title:'Күн-шатыр',url:u});return}await navigator.clipboard.writeText(u);toast('Ссылка скопирована')}catch(e){toast('Ссылка: '+u)}});
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1),t=id==='top'?document.body:document.getElementById(id);if(t){e.preventDefault();id==='top'?scrollTo({top:0,behavior:'smooth'}):t.scrollIntoView({behavior:'smooth'})}}));
+addEventListener('scroll',()=>$('#dock').style.setProperty('--d',scrollY>innerHeight*.6?1:0),{passive:true});
+</script>
+</body>
+</html>
